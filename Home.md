@@ -10,17 +10,18 @@ Put this line at the end of your AssemblyInfo.cs file to tell KSP that your mod 
 Then add KXAPI to your the references.
 
 To use the API you need to create an instance of the API and supply your mod's name and version. 
-It is recommended to assign this to a static variable.
+Add this class to your project:
 
 ```c#
 using System;
 using UnityEngine;
 using KXAPI;
+
 namespace MyMod
 {
-    internal class MyMod
+    internal class KerbalX
     {        
-        internal static KerbalXAPI api = new KerbalXAPI("my mod", "1.2.3");        
+        internal static KerbalXAPI api = new KerbalXAPI("My Mod", "1.2.3");        
     }
 }
 ```
@@ -48,7 +49,7 @@ namespace MyMod
     internal class MyModMainMenu : MonoBehaviour
     {
         private void Start(){
-            MyMod.api.login((login_successful) => {
+            KerbalX.api.login((login_successful) => {
                 if(login_successful){
                     Debug.Log("horray! I logged in");
                 }
