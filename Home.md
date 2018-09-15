@@ -1,6 +1,8 @@
 # Welcome to the KXAPI wiki!
 
-More info coming soon!
+The KerbalX API is a mod dependency that can enable your mod to access KerbalX.com.  
+In order for your mod to use the KXAPI you first need to request API access. Email [KerbalX Suppot](mailto:support@KerbalX.com) or [message Katateochi on the KSP forums](https://s3.us-west-2.amazonaws.com/kerbal-forum-uploads/monthly_12_2015/hM2es4F_jpg1.thumb_790cbc0cea6f7fea547d569eeceb96b1.fe79e947a36bd660160ae1416ec7b62b)
+Once your mod has been accepted you'll be able to connect to KerbalX.com with KXAPI.
 
 ### Initial Setup
 Put this line at the end of your AssemblyInfo.cs file to tell KSP that your mod depends on KXAPI:
@@ -28,6 +30,8 @@ namespace MyMod
 
 ### Logging In
 Your mod does not need to do anything to collect or handle KerbalX usernames/emails, passwords or authentication tokens. That is all handled by KXAPI.  
+
+
 You can call .login() on the API to expressly trigger a login event, **but you don't have to do this**.  When any other request is made on the API, if the user is not yet logged in, then the login process will be triggered and once complete the initial request will be carried out.
 
 The login process can take 1 of 3 paths:  
