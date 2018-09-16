@@ -110,8 +110,7 @@ KerbalX.api.test_connection((response, status_code) => {
 ```
 ***
 ### Handling Errors
-There are several ways you can approach handling error responses from KerbalX.  
-In the above example the `status_code` argument is used to select which action to take.  If you get a status code other than 200 then either an error or a failed validation has occurred. 
+As the above example shows, the `status_code` argument can be used to handle errors for each request.  If you get a status code other than 200 then either an error or a failed validation has occurred. 
 
 The key status codes to watch for are 200 (OK), 400 (Incomplete/Bad request) and 422 (Unprocessable request)
 The latter two only apply when making a request which creates a database entry on the server (PUT/POST requests).  
@@ -132,7 +131,7 @@ KerbalX.api.upgrade_required
 ```
 will be `true` if the API needs to be updated.
 
-`KerbalX.api.has_errors` Will be `true` if any of the above are true/populated. and `KerbalX.api.show_errors()` will display a UI dialog with the error message.
+`KerbalX.api.has_errors` Will be `true` if any of the above are true/populated, and `KerbalX.api.show_errors()` will display a UI dialog with the error message.
 
 So you can add this to your OnGUI() method to catch and display any errors:
 
