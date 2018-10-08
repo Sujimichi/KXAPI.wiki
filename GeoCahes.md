@@ -70,7 +70,7 @@ KerbalX.api.fetch_geo_cache(geo_cache_id, (geo_cache, code) => {
 ```c#
 KerbalX.api.upload_geo_cache(WWWForm geo_cache_data, RequestCallback callback)
 ```
-create a new geo cache on KerbalX and populate with it's file and other attributes.
+create a new geo cache on KerbalX and populate with it's file and other attributes.  Takes a WWWForm populated with fields for the geo_cache.
 
 Example Usage:
 ```c#
@@ -80,12 +80,13 @@ geo_cache.name = "GEO_CACHE";
 geo_cache.AddValue("some attr", "some value");
 geo_cache.AddValue("some other attr", "some other value");
 
-//upload the geo cache
+//prepare upload data
 WWWForm form = new WWWForm();
 form.AddField("name", "foobar");
 form.AddField("coordinates", "someplace");
 form.AddField("file", geo_cache.ToString());
 
+//upload geo cache data to KerbalX
 KerbalX.api.upload_geo_cache(form, (resp, code) => {                    
     if(code == 200){
         //example resp: "{\"created\":true,\"id\":8}"
@@ -104,7 +105,54 @@ KerbalX.api.upload_geo_cache(form, (resp, code) => {
 ```c#
 KerbalX.api.update_geo_cache(int geo_cache_id, WWWForm geo_cache_data, RequestCallback callback)
 ```
+Update an existing geo cache on KerbalX. Takes the ID of a geo_cache on KerbalX and a WWWForm populated with fields to update.
+
+note: If the currently logged in user is the user who created the geo_cache (owner) then they can update all the modifiable attributes of the geo_cache. If the geo_cache was created by another user, then only the `file` attribute can be updated. If other attributes are included in the WWWForm they will be ignored.
+
+Example usage:
+```c#
+//get or create ConfigNode object for geo cache
+ConfigNode geo_cache = new ConfigNode();
+geo_cache.name = "GEO_CACHE";
+geo_cache.AddValue("some attr", "some updated value");
+geo_cache.AddValue("some other attr", "some other updated value");
+
+//prepare upload data
+WWWForm form = new WWWForm();
+form.AddField("name", "new foobar");
+form.AddField("coordinates", "some new place");
+form.AddField("file", geo_cache.ToString());
+
+//upload to KerbalX
+int geo_cache_id = 42;
+KerbalX.api.update_geo_cache(geo_cache_id, form, (resp, code) => {
+    if(code == 200){
+        //example response: "{\"updated\":true,\"id\":8}"
+    }else if(code == 422){
+        //example resp: "{\"updated\":false,\"errors\":\"unable to update because reasons\"}"
+    }else{
+        Debug.Log("unknown error: " + resp);
+    }
+}); 
+```
+
+
 ### destroy_geo_cache
 ```c#
 KerbalX.api.destroy_geo_cache(int geo_cache_id, RequestCallback callback)
+```
+Delete a geo_cache from KerbalX.  Takes the integer ID of the geo_cache to be deleted.
+
+note: a geo_cache can only be deleted by the user who created it.
+
+Example usage:
+```c#
+int geo_cache_id = 42;
+KerbalX.api.destroy_geo_cache(geo_cache_id, (resp, code) => {
+    if(code == 200){
+        //example response: "{\"deleted\":true}"
+    }else if(code == 422){
+        //example resp: "{\"deleted\":false,\"errors\":\"unable to delete\"}"
+    }
+});
 ```
