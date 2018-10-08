@@ -201,6 +201,32 @@ KerbalX.api.update_craft(int id, WWWForm craft_data, RequestCallback callback)
 KerbalX.api.lookup_parts(WWWForm part_info, RequestCallback callback)
 ```
 
+### GeoCache Interface
+
+```c#
+KerbalX.api.fetch_geo_cache_list(RequestCallback callback)
+```
+
+```c#
+KerbalX.api.search_geo_caches(WWWForm search_params, RequestCallback callback)
+```
+
+```c#
+KerbalX.api.fetch_geo_cache(int geo_cache_id, RequestCallback callback)
+```
+
+```c#
+KerbalX.api.upload_geo_cache(WWWForm geo_cache_data, RequestCallback callback)
+```
+
+```c#
+KerbalX.api.update_geo_cache(int geo_cache_id, WWWForm geo_cache_data, RequestCallback callback)
+```
+
+```c#
+KerbalX.api.destroy_geo_cache(int geo_cache_id, RequestCallback callback)
+```
+
 .  
 .  
 .  
