@@ -2,14 +2,14 @@
 
 A geo_cache on KerbalX has the following attributes:  
 **Modifiable Attributes:**  
-`name` - string | name of the geo cache  
-`coordinates` - string | long/lat values (format to be defined)  
+`name` - string | name of the geo cache ***required**  
+`coordinates` - string | long/lat values (format to be defined) 
 `contents` - string | JSON string containing information about the geo_cache  
-`file` - binary | the content of the geo cache ConfigNode file used to define a geo cache
+`file` - binary | the content of the geo cache ConfigNode file used to define a geo cache ***required**  
 
 **System Attributes:**  
 `id` - integer | databased ID  
-`user_id` - integer | database ID of the user who created the geo cache  
+`user_id` - integer | database ID of the user who created the geo cache ***required**  
 `created_at` - DateTime | Date and Time the geo cache was created  
 `updated_at` - DateTime | Date and Time the geo cache was last updated  
 
