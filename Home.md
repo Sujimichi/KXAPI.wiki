@@ -150,4 +150,4 @@ if(KerbalX.api.has_errors){
 ### API Methods
 see sub sections for their API methods
 
-## [Settings](https://github.com/Sujimichi/KXAPI/wiki/Settings) | [Craft Actions](https://github.com/Sujimichi/KXAPI/wiki/Craft-Actions) | [Geo Cache Actions](https://github.com/Sujimichi/KXAPI/wiki/GeoCahes)
+## [Settings](https://github.com/Sujimichi/KXAPI/wiki/Settings) | [Craft Actions](https://github.com/Sujimichi/KXAPI/wiki/Craft-Actions) | [Geo Cache Actions](https://github.com/Sujimichi/KXAPI/wiki/GeoCaches)
