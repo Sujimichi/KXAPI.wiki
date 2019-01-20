@@ -29,6 +29,10 @@ namespace MyMod
 ```
 ###### The following examples assume that you have added this to your code.
 
+#### Development and Testing Modes
+During development and testing of your mod you can interact with the KerbalX stage server (https://kerbalx-stage.herokuapp.com) so you can try things out without touching the production instance and data.  
+To tell KXAPI to use the stage server create a blank text file in the KXAPI directory and rename it to `mode=testing`. That's it; KXAPI will now send requests to stage.
+
 ### Logging In
 **Your mod does not need to do anything to collect or handle KerbalX usernames/emails, passwords or authentication tokens.** That is all handled by KXAPI.  
 You can prompt a login by calling:
