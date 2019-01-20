@@ -3,7 +3,7 @@
 A geo_cache on KerbalX has the following attributes:  
 **Modifiable Attributes:**  
 `name` - string | name of the geo cache ***required**  
-`coordinates` - string | long/lat values (format to be defined) 
+`coordinates` - string | long/lat values (format to be defined)  
 `contents` - string | JSON string containing information about the geo_cache  
 `file` - binary | the content of the geo cache ConfigNode file used to define a geo cache ***required**  
 
